@@ -462,6 +462,7 @@ F			UseKpIndex
 
 #DIAGONALIZEDDIFFUSION
 T			UseDiagDiffusion
+2.0			SlopeQ2Max
 
 #SAVELOG
 5.0			DtLogOut
