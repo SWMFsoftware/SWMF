@@ -17,7 +17,7 @@ RESTART.in
 set_couple_var_info		StringTest
 
 #DESCRIPTION
-Param/SWPC/PARAM.in_cimi_v2_restart: restart multispecies GM with IM/CIMI		StringDescription
+Param/SWPC/PARAM.in_cimi_species_restart: restart multispecies GM with IM/CIMI		StringDescription
 
 #PROGRESS
 100			DnProgressShort
@@ -124,6 +124,7 @@ single			TypeFileOut
 #GEOMAGINDICES
 180			nSizeKpWindow [min]
 1 min			DtOutput
+
 #MAGNETOMETERGRID
 1			nMagGridFile
 global ascii		StrGridFileOut
