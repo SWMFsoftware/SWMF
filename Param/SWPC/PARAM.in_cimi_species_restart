@@ -72,9 +72,6 @@ IM			NameTarget
 GM			NameComp
 F			DoCoupleOnTime
 
-#UPDATEB0
-0.5			DtUpdateB0
-
 #BEGIN_COMP GM ---------------------------------------------------------------
 
 #INCLUDE
