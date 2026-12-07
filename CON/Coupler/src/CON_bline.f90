@@ -707,7 +707,7 @@ contains
              if(iBegin > nVertex_B(iLine))then
                 call save_mhd(TimeBl, iLine, 'No grid point in the low model')
                 Used_B(iLine) = .false.
-		CYCLE line
+                CYCLE line
              end if
           end do
        end if
