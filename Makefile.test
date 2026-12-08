@@ -2360,7 +2360,7 @@ test17_hybrid:
 
 test17_hybrid_compile:
 	./Config.pl -default -amrex -v=Empty,PC/FLEKS,GM/BATSRUS
-	./Config.pl -o=GM:u=Default,e=MhdAnisoP,ng=2,g=8,8,1
+	./Config.pl -o=GM:u=Default,e=MhdPeAnisoPi,ng=2,g=8,8,1
 	$(MAKE) SWMF
 	$(MAKE) PIDL
 
@@ -2384,7 +2384,7 @@ test17_hybrid_check:
 	   output/test17/z=0_FLEKS0_hybrid.ref.gz \
 		> test17_hybrid_gmpc.diff)
 	-@(${DIFFNUM} -b -r=1e-7 -a=1e-14 \
-	   ${TESTDIR}/RESULTS/hybrid/PC/z=0_fluid_region1_0_t00000005_n00000004.out \
+	   ${TESTDIR}/RESULTS/hybrid/PC/z=0_fluid_region1_0_t00000005_n00000008.out \
 	   output/test17/z=0_FLEKS1_hybrid.ref.gz \
 		>> test17_hybrid_gmpc.diff)
 	-@(${DIFFNUM} -b -r=1e-7 -a=1e-14 \
