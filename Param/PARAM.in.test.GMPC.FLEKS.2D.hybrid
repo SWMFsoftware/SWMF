@@ -36,10 +36,14 @@ NONE			TypeIoUnit
 #NORMALIZATION
 NONE			TypeNormalization
 
+#ELECTRONENTROPY
+F			UseElectronEntropy
+F			UseElectronEnergy
+
 #PLASMA
 1.0			FluidMass [amu]
 1.0			IonCharge [e]
-1.0			ElectronTemperatureRatio
+0.2			ElectronTemperatureRatio
 
 #NONCONSERVATIVE
 T			UseNonConservative
@@ -52,8 +56,9 @@ T			UseNonConservative
 0.0			StateVar Bx
 0.04			StateVar By
 0.0			StateVar Bz
-4.5e-4			StateVar Ppar
-4.5e-4			StateVar p
+7.5e-5			StateVar Pe
+3.75e-4			StateVar Ppar
+3.75e-4			StateVar p
 
 #WAVE
 Rho			NameVar
@@ -67,7 +72,7 @@ Rho			NameVar
 #WAVE
 Ux			NameVar
 1000.0			Width
-0.005			Amplitude (rho1/rho0)*cF
+0.0049749371855		Amplitude (rho1/rho0)*cF
 32.0			LambdaX
 -1.0			LambdaY
 -1.0			LambdaZ
@@ -83,9 +88,18 @@ By			NameVar
 0.0			Phase
 
 #WAVE
+Pe			NameVar
+10000.0			Width
+1.25e-5			Amplitude (rho1/rho0)*5/3*pe0
+32.0			LambdaX
+-1.0			LambdaY
+-1.0			LambdaZ
+0.0			Phase
+
+#WAVE
 Ppar			NameVar
 10000.0			Width
-4.5e-5			Amplitude (rho1/rho0)*pPar0
+3.75e-5			Amplitude (rho1/rho0)*pPar0
 32.0			LambdaX
 -1.0			LambdaY
 -1.0			LambdaZ
@@ -94,7 +108,7 @@ Ppar			NameVar
 #WAVE
 p			NameVar
 10000.0			Width
-7.5e-5			Amplitude (rho1/rho0)*5/3*p0
+6.25e-5			Amplitude (rho1/rho0)*5/3*p0
 32.0			LambdaX
 -1.0			LambdaY
 -1.0			LambdaZ
@@ -181,7 +195,7 @@ z=0 var idl_ascii		StringPlot
 1			DnSavePlot
 -0.05			DtSavePlot
 0.			DxSavePlot
-rho mx my bx by p		NameVars
+rho mx my bx by pe p		NameVars
 g rbody			NamePars
 
 #END_COMP GM -----------------------------------------------------------------
@@ -199,9 +213,23 @@ mc			upwindLimiter
 0.1			upwindSensorFloor
 
 #ELECTRONTEMPERATURE
-0.0			electronTemperature
-1.0			electronGamma
+7.83e-13		electronTemperature
+1.6666666666666667		electronGamma
 1.0			electronDensity0
+
+#ELECTRONPRESSURE
+T			useElectronPressureEq
+0.0			heatCondKappa0SI
+20.0			coulombLog
+T			fieldAlignedConduction
+1.0			fieldAlignedFraction
+1.0e-15			fieldAlignedBMinSI
+0.0			heatFluxLimiter
+0.0			peMin
+T			ambipolarInStages
+
+#ELECTRONHEATING
+F			useOhmicHeating
 
 #FIELDSUBCYCLE
 4			nSubcycle
