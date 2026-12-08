@@ -170,13 +170,6 @@ init_hall_resist		StringTest
 #B0SOURCE
 F			UseB0Source
 
-#MINIMUMPRESSURE
-1.0e-5			pMinDim
-1.0e-6			PeMinDim
-
-#MINIMUMDENSITY
-0.01			RhoMinDim
-
 #SCHEME
 2			nOrder
 Rusanov			TypeFlux
