@@ -326,9 +326,9 @@ pnt mhd tec		StringPlot
 #DORUN
 F			DoRun
 
-#TRACESHOCK
-F			DoTraceShock
-
+#FIELDLINEGRID
+4			nLat
+4			nLon
 
 #ORIGIN
 2.5			ROrigin
