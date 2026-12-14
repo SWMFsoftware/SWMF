@@ -486,23 +486,21 @@ contains
       allocate(iGridGlobal_IA(Proc_:Block_, nLineAll), &
            stat=iError)
       call check_allocate(iError, NameSub//'_iGridGlobal_IA')
-      iLine = 1; iProcNode = 0
+      iProcNode = 0
       do iLat = 1, nLat
          do iLon = 1, nLon
             iLineAll = iLon + nLon * (iLat-1)
             !
-            ! iProcNode = ceiling(real(iLineAll*nProc)/nLineAll) - 1
+            ! As in BL_init, iProcNode has lines (iProcNode*nLineAll)/nProc+1
+            ! to ((iProcNode+1)*nLineAll)/nProc. Skip the processors
+            ! without lines (possible if nProc > nLineAll)
             !
+            do while(((iProcNode+1)*nLineAll)/nProc < iLineAll)
+               iProcNode = iProcNode + 1
+            end do
+            iLine = iLineAll - (iProcNode*nLineAll)/nProc
             iGridGlobal_IA(Proc_,   iLineAll)  = iProcNode
             iGridGlobal_IA(Block_,  iLineAll)  = iLine
-            if(iLineAll == ((iProcNode+1)*nLineAll)/nProc)then
-               !
-               ! This was the last node on the iProcNode
-               !
-               iLine = 1; iProcNode = iProcNode + 1
-            else
-               iLine = iLine + 1
-            end if
          end do
       end do
     end subroutine init_indexes
