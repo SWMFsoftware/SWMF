@@ -53,6 +53,7 @@ test_help:
 	@(if [ -d GM/BATSRUS ]; then echo "    test8                       (run SC-IH AWSoM-R test)"; fi)
 	@(if [ -d GM/BATSRUS ]; then echo "    test9                       (run SC-IH AWSoM test)"; fi)
 	@(if [ -d GM/BATSRUS ]; then echo "    test9gpu                    (run SC-IH AWSoM test on GPU)"; fi)
+	@(if [ -d GM/BATSRUS ]; then echo "    test9_los                   (run SC-IH AWSoM test with white-light LOS images)"; fi)
 	@(if [ -d GM/BATSRUS ]; then echo "    test10                      (run SC-IH real-time test)"; fi)
 	@(if [ -d GM/BATSRUS ]; then echo "    test11                      (run SC-GM coupling test)"; fi)
 	@(if [ -d UA/MGITM   ]; then echo "    test12                      (run GM-UA/MGITM test)"; fi)
@@ -119,6 +120,7 @@ test_swmf:
 	-@(if [ -d GM/BATSRUS ]; then ${MAKE} test8 TESTDIR=run_test08; fi)
 	-@(if [ -d GM/BATSRUS ]; then ${MAKE} test9 TESTDIR=run_test09; fi)
 	-@(if [ -d GM/BATSRUS ]; then ${MAKE} test9gpu TESTDIR=run_test09gpu; fi)
+	-@(if [ -d GM/BATSRUS ]; then ${MAKE} test9_los TESTDIR=run_test09_los; fi)
 	-@(if [ -d GM/BATSRUS ]; then ${MAKE} test11 TESTDIR=run_test11; fi)
 	-@(if [ -d UA/MGITM   ]; then ${MAKE} test12 TESTDIR=run_test12; fi)
 	-@(if [ -d PT/AMPS ] && [ -d GM/BATSRUS/srcUserExtra ]; then ${MAKE} test13 TESTDIR=run_test13; fi)
@@ -1646,6 +1648,76 @@ test9_compile:
 	make PIDL
 	make FDIPS
 	
+test9_los:
+	@echo "test9_los_compile..." > test09_los.diff
+	${MAKE} test9_compile
+	@echo "test9_los_rundir..." >> test09_los.diff
+	${MAKE} test9_los_rundir
+	@echo "test9_los_run..." >> test09_los.diff
+	${MAKE} test9_los_run
+	@echo "test9_los_cme..." >> test09_los.diff
+	${MAKE} test9_los_cme
+	@echo "test9_los_check..." >> test09_los.diff
+	${MAKE} test9_los_check
+
+test9_los_rundir:
+	rm -rf ${TESTDIR}
+	${MAKE} rundir RUNDIR=${DIR}/${TESTDIR}
+	cp Param/PARAM.in.test.start.SCIH.los ${TESTDIR}/PARAM.in
+	-Scripts/TestParam.pl -F ${TESTDIR}/PARAM.in
+	cp Param/map_20220905_04.out ${TESTDIR}/SC/
+	cp -f ${MAGNETOGRAMDIR}/FDIPS.in.orig ${TESTDIR}/SC/FDIPS.in
+	perl -i -pe 's/dipole11.out/map_20220905_04.out/' ${TESTDIR}/SC/FDIPS.in
+	perl -i -pe 's/#(CHANGEPOLARFIELD)/$$1/; s/20/90/ if /n(Theta|Phi)/' ${TESTDIR}/SC/FDIPS.in
+	cd ${TESTDIR}/SC; ${PARALLEL} ${NPFLAG} 4 ./FDIPS.exe > runlog_fdips
+
+test9_los_run:
+	cd ${TESTDIR}; ${MPIRUN} ./SWMF.exe > runlog
+	cd ${TESTDIR}; ./PostProc.pl -m RESULTS/run_start
+
+test9_los_cme:
+	cd ${TESTDIR}; mv PARAM.in PARAM.in_start; rm -f PARAM.in_orig_
+	cd ${TESTDIR}; cp Param/PARAM.in.test.cme.SCIH.los PARAM.in
+	cd ${TESTDIR}; ./Restart.pl -i RESULTS/run_start/RESTART
+	-Scripts/TestParam.pl -F ${TESTDIR}/PARAM.in
+	cd ${TESTDIR}; ${MPIRUN} ./SWMF.exe > runlog
+	cd ${TESTDIR}; ./PostProc.pl -m RESULTS/run_cme
+
+test9_los_check:
+	-(${DIFFNUM} -b -r=1e-5 -a=1e-27 \
+		${TESTDIR}/RESULTS/run_start/SC/log_n000001.log \
+		output/test9_los/SC_log_n000001.log \
+		> test09_los.diff)
+	-(${DIFFNUM} -b -r=1e-5 -a=1e-27 \
+		${TESTDIR}/RESULTS/run_start/IH/log_n000001.log \
+		output/test9_los/IH_log_n000001.log \
+		>> test09_los.diff)
+	-(for file in SC_los_psp_wispr_1 IH_los_psp_wispr_1; do \
+		${DIFFNUM} -b -r=1e-4 -a=1e-27 \
+		${TESTDIR}/RESULTS/run_start/`echo $$file | sed 's#_#/#'`_n00000010.out \
+		output/test9_los/$${file}_n00000010.out.gz \
+		>> test09_los.diff; done)
+	-(${DIFFNUM} -b -r=1e-5 -a=1e-27 \
+		${TESTDIR}/RESULTS/run_cme/SC/log_n000010.log \
+		output/test9_los/SC_log_n000010.log \
+		>> test09_los.diff)
+	-(${DIFFNUM} -b -r=1e-5 -a=1e-27 \
+		${TESTDIR}/RESULTS/run_cme/IH/log_n000011.log \
+		output/test9_los/IH_log_n000011.log \
+		>> test09_los.diff)
+	-(for file in SC_los_psp_wispr_1 SC_los_punch_nfi_2 \
+		SC_los_soho_c3_3 SC_los_proba3_asp_4 SC_los_solo_metis_5; do \
+		${DIFFNUM} -b -r=1e-4 -a=1e-27 \
+		${TESTDIR}/RESULTS/run_cme/`echo $$file | sed 's#_#/#'`_t00000500_n00000070.out \
+		output/test9_los/$${file}_t00000500_n00000070.out.gz \
+		>> test09_los.diff; done)
+	-(for file in IH_los_psp_wispr_1 IH_los_punch_wfi_2; do \
+		${DIFFNUM} -b -r=1e-4 -a=1e-27 \
+		${TESTDIR}/RESULTS/run_cme/`echo $$file | sed 's#_#/#'`_t00000500_n00000020.out \
+		output/test9_los/$${file}_t00000500_n00000020.out.gz \
+		>> test09_los.diff; done)
+	ls -l test09_los.diff
+
 test9_rundir:
 	rm -rf ${TESTDIR}
 	${MAKE} rundir RUNDIR=${DIR}/${TESTDIR}
