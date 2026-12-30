@@ -365,12 +365,12 @@ Begin session: 2
 #BEGIN_COMP SC ---------------------------------------------------------------
 
 #CME
-F			UseCME
+F			UseCme
 
 #USERSWITCH		sc_cme^
-+init +ic -perturb	StringSwitch
++init +ic -perturb		StringSwitch
 
-#END_COMP SC ---------------------------------------------------------------
+#END_COMP SC -----------------------------------------------------------------
 
 #COMPONENT
 IH			NameComp
@@ -387,7 +387,7 @@ IH/restartIN/restart.H
 #COORDSYSTEM
 HGI			TypeCoordSystem
 
-#BODY
+BODY
 T			UseBody
 19.			rBody
 3.0E+8			BodyNDim
@@ -417,38 +417,38 @@ shell0			StringShape
 
 #AMRREGION
 cmecone			NameRegion
-conex0                  StringShape
--215.                   Height
-20                      Radius
+conex0			StringShape
+-215.			Height
+20			Radius
 
 #AMRREGION
 earthcone		NameRegion
-conex0                  StringShape
--215.                   Height
-80                      Radius
+conex0			StringShape
+-215.			Height
+80			Radius
 
 #AMRCRITERIARESOLUTION
-5                       nRefineCrit
-dx                      StringRefine
-8.                      RefineTo
-4.                      CoarsenFrom
-dx +Outershell          StringRefine
-0.5                     RefineTo
-0.25                    CoarsenFrom
+5			nRefineCrit
+dx			StringRefine
+8.			RefineTo
+4.			CoarsenFrom
+dx +Outershell		StringRefine
+0.5			RefineTo
+0.25			CoarsenFrom
 dx +cmecone		StringRefine
 0.35			RefineTo
-0.175                  	CoarsenFrom
+0.175			CoarsenFrom
 dx +earthcone		StringRefine
-0.7                     RefineTo
-0.35                   	CoarsenFrom
-currentsheet            StringRefine
-0.5                     CoarsenLimit
-0.5                     RefineLimit
+0.7			RefineTo
+0.35			CoarsenFrom
+currentsheet		StringRefine
+0.5			CoarsenLimit
+0.5			RefineLimit
 1.0			MaxResolution
 
 GRIDRESOLUTION
-0.5                    Resolution
-initial                 StringShape
+0.5			Resolution
+initial			StringShape
 
 #SAVEINITIAL
 F			DoSaveInitial
@@ -456,7 +456,7 @@ F			DoSaveInitial
 #INNERBOUNDARY
 buffergrid		TypeBcBody
 
-#BUFFERGRID
+BUFFERGRID
 5			nRBuff
 240			nPhiBuff
 120			nThetaBuff
@@ -531,11 +531,11 @@ psp:wispr punch:wfi		StringsInstrument
 MHD HGI			StringSatellite
 -1			DnOutput
 60.			DtOutput
-IH/TRAJECTORY/earth.dat	NameTrajectoryFile
+IH/TRAJECTORY/earth.dat		NameTrajectoryFile
 MHD HGI			StringSatellite
 -1			DnOutput
 60.			DtOutput
-IH/TRAJECTORY/psp.dat	NameTrajectoryFile
+IH/TRAJECTORY/psp.dat		NameTrajectoryFile
 
 #END_COMP IH -----------------------------------------------------------------
 

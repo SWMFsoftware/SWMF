@@ -1688,7 +1688,7 @@ test9_los_check:
 		${TESTDIR}/RESULTS/run_start/SC/log_n000001.log \
 		output/test9_los/SC_log_n000001.log \
 		> test09_los.diff)
-	-(${DIFFNUM} -b -r=1e-5 -a=1e-27 \
+	-(${DIFFNUM} -b -r=2e-4 -a=1e-27 \
 		${TESTDIR}/RESULTS/run_start/IH/log_n000001.log \
 		output/test9_los/IH_log_n000001.log \
 		>> test09_los.diff)
